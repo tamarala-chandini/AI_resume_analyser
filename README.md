@@ -26,3 +26,41 @@ Live Demo:https://resumeai-7j9b.onrender.com
 - **Deployment:** Docker, Render, Gunicorn
 
 ## Project Structure
+resumeai/
+├── services/           # Business logic (PDF, AI, DB, matching, reports, interview)
+├── templates/          # Jinja2 HTML templates
+├── static/             # CSS and JS
+├── uploads/             # Uploaded resumes (gitignored)
+├── database/            # SQLite database (gitignored)
+├── app.py               # Flask application entry point
+├── requirements.txt
+├── Dockerfile
+└── render.yaml
+## Local Setup
+
+bash
+git clone <your-repo-url>
+cd resumeai
+python -m venv venv
+venv\Scripts\activate      # Windows
+pip install -r requirements.txt
+cp .env.example .env       # then add your real GEMINI_API_KEY and SECRET_KEY
+python app.py
+
+
+Visit http://127.0.0.1:5000
+
+Get a free Gemini API key at https://aistudio.google.com/
+
+## Docker
+
+bash
+docker build -t resumeai .
+docker run -p 5000:5000 --env-file .env resumeai
+## Deployment (Render)
+
+1. Push this repo to GitHub
+2. Create a new Web Service on [Render](https://render.com), connecting your repo
+3. Render auto-detects render.yaml
+4. Add your GEMINI_API_KEY in the Render dashboard's environment variables
+5. Deploy
