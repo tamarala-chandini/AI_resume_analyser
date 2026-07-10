@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>History - ResumeAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-container">
+    {% for category, message in messages %}
+      <div class="flash-message flash-{{ category }}">{{ message }}</div>
+    {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+    <div class="navbar">
+    ResumeAI
+    <a href="/" class="nav-link">Home</a>
+    <a href="/history" class="nav-link">History</a>
+    <a href="/interview" class="nav-link">Interview Coach</a>
+    <a href="/dashboard" class="nav-link">Dashboard</a>
+</div>
+
+    <div class="hero">
+        <h1>Analysis History</h1>
+    </div>
+
+    <div style="max-width: 800px; margin: 0 auto; padding: 20px;">
+        {% if records %}
+        <table style="width:100%; border-collapse: collapse; background:white; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+            <tr style="background:#1a1a2e; color:white;">
+                <th style="padding:12px; text-align:left;">Filename</th>
+                <th style="padding:12px; text-align:left;">Date</th>
+                <th style="padding:12px; text-align:left;">ATS Score</th>
+                <th style="padding:12px; text-align:left;">Actions</th>
+            </tr>
+            {% for record in records %}
+            <tr style="border-bottom:1px solid #eee;">
+                <td style="padding:12px;">{{ record.filename }}</td>
+                <td style="padding:12px;">{{ record.upload_date }}</td>
+                <td style="padding:12px;">{{ record.ats_score }}/100</td>
+                <td style="padding:12px;">
+                    <a href="/history/{{ record.id }}">View</a> |
+                    <a href="/download/{{ record.id }}">Download PDF</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <p>No analyses yet. <a href="/upload">Upload a resume</a> to get started.</p>
+        {% endif %}
+    </div>
+
+</body>
+</html>

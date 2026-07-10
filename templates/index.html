@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="navbar">
+        ResumeAI
+        <a href="/" class="nav-link">Home</a>
+        <a href="/history" class="nav-link">History</a>
+        <a href="/interview" class="nav-link">Interview Coach</a>
+        <a href="/dashboard" class="nav-link">Dashboard</a>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-container">
+        {% for category, message in messages %}
+          <div class="flash-message flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <div class="hero">
+        <h1>AI Resume Analyzer & Interview Coach</h1>
+        <p>{{ tagline }}</p>
+        <a href="/upload" class="btn-upload" style="text-decoration:none; display:inline-block;">Upload Resume</a>
+    </div>
+
+    <div class="features">
+        <div class="feature-card">
+            <h3>Resume Analysis</h3>
+            <p>Get instant feedback on your resume's strengths and weaknesses.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Keyword Matching</h3>
+            <p>See how well your resume matches a specific job description.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Interview Coach</h3>
+            <p>Practice real interview questions and get AI-powered feedback.</p>
+        </div>
+    </div>
+
+</body>
+</html>

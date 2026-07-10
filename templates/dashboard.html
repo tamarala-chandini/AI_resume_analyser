@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - ResumeAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+    <div class="navbar">
+        ResumeAI
+        <a href="/" class="nav-link">Home</a>
+        <a href="/history" class="nav-link">History</a>
+        <a href="/interview" class="nav-link">Interview Coach</a>
+        <a href="/dashboard" class="nav-link">Dashboard</a>
+    </div>
+
+    <div class="hero">
+        <h1>Dashboard</h1>
+        <p>Overview of all your resume analyses.</p>
+    </div>
+
+    <div style="max-width: 900px; margin: 0 auto; padding: 20px;">
+
+        <div style="display:flex; gap:20px; flex-wrap:wrap; margin-bottom:20px;">
+            <div class="stat-card">
+                <h2>{{ data.total_resumes }}</h2>
+                <p>Resumes Analyzed</p>
+            </div>
+            <div class="stat-card">
+                <h2>{{ data.average_score }}</h2>
+                <p>Average ATS Score</p>
+            </div>
+        </div>
+
+        <div class="chart-box">
+            <h3>ATS Score Over Time</h3>
+            <canvas id="scoreChart"></canvas>
+        </div>
+
+        <div class="chart-box">
+            <h3>Most Common Missing Skills</h3>
+            <canvas id="skillsChart"></canvas>
+        </div>
+
+    </div>
+
+    <script>
+        const dashboardData = {{ data | tojson }};
+
+        new Chart(document.getElementById('scoreChart'), {
+            type: 'line',
+            data: {
+                labels: dashboardData.labels,
+                datasets: [{
+                    label: 'ATS Score',
+                    data: dashboardData.scores,
+                    borderColor: '#4361ee',
+                    backgroundColor: 'rgba(67, 97, 238, 0.15)',
+                    tension: 0.3,
+                    fill: true
+                }]
+            },
+            options: {
+                scales: { y: { min: 0, max: 100 } }
+            }
+        });
+
+        new Chart(document.getElementById('skillsChart'), {
+            type: 'bar',
+            data: {
+                labels: dashboardData.skill_labels,
+                datasets: [{
+                    label: 'Times Flagged as Missing',
+                    data: dashboardData.skill_counts,
+                    backgroundColor: '#f39c12'
+                }]
+            },
+            options: {
+                indexAxis: 'y'
+            }
+        });
+    </script>
+
+</body>
+</html>

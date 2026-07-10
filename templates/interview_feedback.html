@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Interview Feedback - ResumeAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-container">
+    {% for category, message in messages %}
+      <div class="flash-message flash-{{ category }}">{{ message }}</div>
+    {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+    <div class="navbar">
+        ResumeAI
+        <a href="/" class="nav-link">Home</a>
+        <a href="/history" class="nav-link">History</a>
+        <a href="/interview" class="nav-link">Interview Coach</a>
+        <a href="/dashboard" class="nav-link">Dashboard</a>
+    </div>
+
+    <div class="hero">
+        <h1>Answer Feedback</h1>
+    </div>
+
+    <div style="max-width: 700px; margin: 0 auto; padding: 20px;">
+
+        {% if error %}
+            <p style="color:red; font-weight:bold;">{{ error }}</p>
+        {% else %}
+
+        <div class="section-card card-info">
+            <h3>❓ Question</h3>
+            <p>{{ question }}</p>
+        </div>
+
+        <div class="section-card card-info">
+            <h3>✍️ Your Answer</h3>
+            <p>{{ answer }}</p>
+        </div>
+
+        <div class="score-circle" style="background: conic-gradient(#4361ee {{ feedback.score * 36 }}deg, #e0e0e0 0deg);">
+            <div class="score-circle-inner">{{ feedback.score }}<span>/ 10</span></div>
+        </div>
+
+        <div class="section-card card-strength">
+            <h3>🔍 Clarity</h3>
+            <p>{{ feedback.clarity_feedback }}</p>
+        </div>
+
+        <div class="section-card card-info">
+            <h3>🎯 Relevance</h3>
+            <p>{{ feedback.relevance_feedback }}</p>
+        </div>
+
+        <div class="section-card card-warning">
+            <h3>💪 Confidence</h3>
+            <p>{{ feedback.confidence_feedback }}</p>
+        </div>
+
+        <div class="section-card card-info">
+            <h3>✨ Example of a Stronger Answer</h3>
+            <p>{{ feedback.improved_answer_example }}</p>
+        </div>
+
+        <div class="section-card card-info">
+            <h3>📝 Overall Feedback</h3>
+            <p>{{ feedback.overall_feedback }}</p>
+        </div>
+
+        <a href="/interview" class="btn-secondary">Practice Another Question</a>
+
+        {% endif %}
+    </div>
+
+</body>
+</html>

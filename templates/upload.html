@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Resume - ResumeAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <p>Analyzing your resume with AI... please wait</p>
+    </div>
+
+    <div class="navbar">
+        ResumeAI
+        <a href="/" class="nav-link">Home</a>
+        <a href="/history" class="nav-link">History</a>
+        <a href="/interview" class="nav-link">Interview Coach</a>
+        <a href="/dashboard" class="nav-link">Dashboard</a>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-container">
+        {% for category, message in messages %}
+          <div class="flash-message flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <div class="hero">
+        <h1>Upload Your Resume</h1>
+        <p>We accept PDF files only. Optionally paste a job description to compare.</p>
+
+        {% if error %}
+            <p style="color: red; font-weight: bold;">{{ error }}</p>
+        {% endif %}
+
+        <form action="/upload" method="POST" enctype="multipart/form-data" class="ai-form">
+            <input type="file" name="resume" accept=".pdf" required>
+            <br><br>
+            <textarea name="job_description" rows="6"
+                style="width:100%; max-width:500px; padding:10px; border-radius:6px; border:1px solid #ccc;"
+                placeholder="Optional: Paste a job description to compare your resume against it"></textarea>
+            <br><br>
+            <button type="submit" class="btn-upload">Submit</button>
+        </form>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

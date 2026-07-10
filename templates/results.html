@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Resume Analysis - ResumeAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <div id="loadingOverlay" class="loading-overlay">
+    <div class="spinner"></div>
+    <p>Generating your improvement plan... please wait</p>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-container">
+    {% for category, message in messages %}
+      <div class="flash-message flash-{{ category }}">{{ message }}</div>
+    {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+    <div class="navbar">
+    ResumeAI
+    <a href="/" class="nav-link">Home</a>
+    <a href="/history" class="nav-link">History</a>
+    <a href="/interview" class="nav-link">Interview Coach</a>
+    <a href="/dashboard" class="nav-link">Dashboard</a>
+</div>
+
+    <div class="hero">
+        <h1>Resume Analysis Report</h1>
+        <p>File: <strong>{{ filename }}</strong></p>
+    </div>
+
+    {% if error %}
+        <div style="max-width: 700px; margin: 0 auto; padding: 20px;">
+            <p style="color: red; font-weight: bold;">{{ error }}</p>
+        </div>
+    {% else %}
+    <div style="max-width: 800px; margin: 0 auto; padding: 20px;">
+
+        <div style="text-align:center;">
+            <div class="score-circle" style="background: conic-gradient(#4361ee {{ analysis.ats_score * 3.6 }}deg, #e0e0e0 0deg);">
+                <div class="score-circle-inner">{{ analysis.ats_score }}<span>/ 100 ATS Score</span></div>
+            </div>
+
+            {% if analysis_id %}
+                <a href="/download/{{ analysis_id }}" class="btn-secondary">⬇ Download PDF Report</a>
+                <a href="/history" class="btn-secondary">📋 View History</a>
+            {% endif %}
+        </div>
+        
+
+        {% if analysis_id %}
+        <div class="section-card card-info" style="text-align:center;">
+            <h3>🚀 Get Improvement Plan</h3>
+            <form action="/improve/{{ analysis_id }}" method="POST" class="ai-form">
+                </form>
+                <input type="text" name="target_role" placeholder="e.g. Backend Developer" required
+                    style="padding:10px; border-radius:6px; border:1px solid #ccc; width:250px;">
+                <button type="submit" class="btn-secondary">Analyze Skills Gap</button>
+            </form>
+        </div>
+        {% endif %}
+
+        <div class="section-card card-info">
+            <h3>📄 Professional Summary</h3>
+            <p>{{ analysis.professional_summary }}</p>
+        </div>
+
+        <div class="section-card card-strength">
+            <h3>✅ Strengths</h3>
+            <ul>{% for item in analysis.strengths %}<li>{{ item }}</li>{% endfor %}</ul>
+        </div>
+
+        <div class="section-card card-weakness">
+            <h3>⚠️ Weaknesses</h3>
+            <ul>{% for item in analysis.weaknesses %}<li>{{ item }}</li>{% endfor %}</ul>
+        </div>
+
+        <div class="section-card card-warning">
+            <h3>🎯 Missing Skills</h3>
+            <ul>{% for item in analysis.missing_skills %}<li>{{ item }}</li>{% endfor %}</ul>
+        </div>
+
+        <div class="section-card card-info">
+            <h3>🛠️ Improvement Suggestions</h3>
+            <ul>{% for item in analysis.improvement_suggestions %}<li>{{ item }}</li>{% endfor %}</ul>
+        </div>
+
+        <div class="section-card card-info">
+            <h3>💡 Recommended Projects</h3>
+            <ul>{% for item in analysis.recommended_projects %}<li>{{ item }}</li>{% endfor %}</ul>
+        </div>
+
+        <div class="section-card card-info">
+            <h3>🏆 Recommended Certifications</h3>
+            <ul>{% for item in analysis.recommended_certifications %}<li>{{ item }}</li>{% endfor %}</ul>
+        </div>
+
+        <div class="section-card card-info">
+            <h3>💻 Recommended Technical Skills</h3>
+            <ul>{% for item in analysis.recommended_technical_skills %}<li>{{ item }}</li>{% endfor %}</ul>
+        </div>
+
+        <div class="section-card card-info">
+            <h3>🗣️ HR Interview Questions</h3>
+            <ul>{% for item in analysis.hr_interview_questions %}<li>{{ item }}</li>{% endfor %}</ul>
+        </div>
+
+        <div class="section-card card-info">
+            <h3>💻 Technical Interview Questions</h3>
+            <ul>{% for item in analysis.technical_interview_questions %}<li>{{ item }}</li>{% endfor %}</ul>
+        </div>
+
+        {% if job_match %}
+        <div class="section-card card-warning">
+            <h3>📊 Job Description Match: {{ job_match.match_percent }}%</h3>
+            <p><strong>Matching Keywords:</strong> {{ job_match.matched_keywords | join(', ') }}</p>
+            <p><strong>Missing Keywords:</strong> {{ job_match.missing_keywords | join(', ') }}</p>
+            {% if job_match.suggestions %}
+                <p><strong>Suggestions:</strong></p>
+                <ul>{% for s in job_match.suggestions %}<li>{{ s }}</li>{% endfor %}</ul>
+            {% endif %}
+        </div>
+        {% endif %}
+
+    </div>
+    {% endif %}
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>

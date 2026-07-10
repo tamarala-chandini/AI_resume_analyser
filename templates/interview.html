@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Interview Coach - ResumeAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div id="loadingOverlay" class="loading-overlay">
+    <div class="spinner"></div>
+    <p>AI is working... please wait</p>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-container">
+    {% for category, message in messages %}
+      <div class="flash-message flash-{{ category }}">{{ message }}</div>
+    {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+    <div class="navbar">
+        ResumeAI
+        <a href="/" class="nav-link">Home</a>
+        <a href="/history" class="nav-link">History</a>
+        <a href="/dashboard" class="nav-link">Dashboard</a>
+    </div>
+
+    <div class="hero">
+        <h1>AI Interview Coach</h1>
+        <p>Enter a target role to generate practice questions.</p>
+
+        {% if error %}
+            <p style="color:red; font-weight:bold;">{{ error }}</p>
+        {% endif %}
+
+        <form action="/interview" method="POST" class="ai-form" style="max-width:400px; margin:0 auto;">
+            <input type="text" name="role" placeholder="e.g. Backend Developer" required
+                style="width:100%; padding:10px; border-radius:6px; border:1px solid #ccc;">
+            <br><br>
+            <button type="submit" class="btn-upload">Generate Questions</button>
+        </form>
+    </div>
+
+    {% if questions %}
+    <div style="max-width: 800px; margin: 0 auto; padding: 20px;">
+
+        <div class="section-card card-info">
+            <h3>🗣️ HR Questions</h3>
+            {% for q in questions.hr_questions %}
+            <form action="/interview/answer" method="POST" class="ai-form" style="margin-bottom:15px; border-bottom:1px solid #eee; padding-bottom:15px;">
+                <p><strong>{{ loop.index }}. {{ q }}</strong></p>
+                <input type="hidden" name="question" value="{{ q }}">
+                <textarea name="answer" rows="3" required
+                    style="width:100%; padding:8px; border-radius:6px; border:1px solid #ccc;"
+                    placeholder="Type your answer here..."></textarea>
+                <br><br>
+                <button type="submit" class="btn-secondary">Get Feedback</button>
+            </form>
+            {% endfor %}
+        </div>
+
+        <div class="section-card card-info">
+            <h3>💻 Technical Questions</h3>
+            {% for q in questions.technical_questions %}
+            <form action="/interview/answer" method="POST" class="ai-form" style="margin-bottom:15px; border-bottom:1px solid #eee; padding-bottom:15px;">
+                <p><strong>{{ loop.index }}. {{ q }}</strong></p>
+                <input type="hidden" name="question" value="{{ q }}">
+                <textarea name="answer" rows="3" required
+                    style="width:100%; padding:8px; border-radius:6px; border:1px solid #ccc;"
+                    placeholder="Type your answer here..."></textarea>
+                <br><br>
+                <button type="submit" class="btn-secondary">Get Feedback</button>
+            </form>
+            {% endfor %}
+        </div>
+
+    </div>
+    {% endif %}
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

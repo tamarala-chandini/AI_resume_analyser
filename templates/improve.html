@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Resume Improvement - ResumeAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+<body>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-container">
+    {% for category, message in messages %}
+      <div class="flash-message flash-{{ category }}">{{ message }}</div>
+    {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+    <div class="navbar">
+        ResumeAI
+        <a href="/" class="nav-link">Home</a>
+        <a href="/history" class="nav-link">History</a>
+        <a href="/interview" class="nav-link">Interview Coach</a>
+        <a href="/dashboard" class="nav-link">Dashboard</a>
+    </div>
+
+    <div class="hero">
+        <h1>Resume Improvement & Skills Gap</h1>
+        <p>Target Role: <strong>{{ target_role }}</strong></p>
+    </div>
+
+    <div style="max-width: 800px; margin: 0 auto; padding: 20px;">
+
+        {% if error %}
+            <p style="color:red; font-weight:bold;">{{ error }}</p>
+        {% else %}
+
+        <div class="section-card card-info">
+            <h3>✍️ Stronger Bullet Points</h3>
+            {% for b in plan.improved_bullets %}
+                <p style="color:#888; margin-bottom:2px;"><s>{{ b.original }}</s></p>
+                <p style="margin-top:2px;"><strong>→ {{ b.improved }}</strong></p>
+                <hr style="border:none; border-top:1px solid #eee; margin:10px 0;">
+            {% endfor %}
+        </div>
+
+        <div class="section-card card-warning">
+            <h3>🎯 Skills Gap for {{ target_role }}</h3>
+            <p><strong>Match: {{ plan.skills_gap.match_percent }}%</strong></p>
+            <p><strong>You Have:</strong> {{ plan.skills_gap.you_have | join(', ') }}</p>
+            <p><strong>You Need:</strong> {{ plan.skills_gap.you_need | join(', ') }}</p>
+        </div>
+
+        <div class="section-card card-strength">
+            <h3>🗺️ Learning Roadmap</h3>
+            {% for stage in plan.learning_roadmap %}
+                <p><strong>{{ stage.stage }}</strong> ({{ stage.duration }})</p>
+                <p>Topics: {{ stage.topics | join(', ') }}</p>
+                <p>Resources: {{ stage.resources | join(', ') }}</p>
+                <hr style="border:none; border-top:1px solid #eee; margin:10px 0;">
+            {% endfor %}
+        </div>
+
+        {% endif %}
+    </div>
+
+</body>
+</html>
